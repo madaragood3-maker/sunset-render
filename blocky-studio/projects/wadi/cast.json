@@ -1,0 +1,5 @@
+{
+  "hero": { "skin": "#c98f66", "hair": { "style": "sidePart", "color": "#1c1614" },
+            "outfit": { "torso": { "kind": "plain", "color": "#f1ede2" },
+                        "sleeves": { "color": "#f1ede2" }, "legs": { "color": "#f1ede2", "shoes": "#5a3a22" } } }
+}

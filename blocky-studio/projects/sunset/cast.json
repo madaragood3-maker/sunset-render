@@ -1,0 +1,63 @@
+{
+ "hero": {
+  "skin": "#c98f63",
+  "hair": {
+   "style": "sidePart",
+   "color": "#20180f"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#2f4a6b"
+   },
+   "sleeves": {
+    "color": "#2f4a6b",
+    "cuff": "#e6e8ee"
+   },
+   "legs": {
+    "color": "#2a2c33",
+    "shoes": "#d8d8dc"
+   }
+  }
+ },
+ "father": {
+  "skin": "#b9835c",
+  "hair": {
+   "style": "sidePart",
+   "color": "#4a4a4a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#e8e4dc"
+   },
+   "sleeves": {
+    "color": "#e8e4dc"
+   },
+   "legs": {
+    "color": "#3a3a40",
+    "shoes": "#1a1a1c"
+   }
+  }
+ },
+ "neighbor": {
+  "skin": "#a8764f",
+  "hair": {
+   "style": "bald",
+   "color": "#8a8a8a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#6b5a4a"
+   },
+   "sleeves": {
+    "color": "#6b5a4a"
+   },
+   "legs": {
+    "color": "#3d3a33",
+    "shoes": "#22201c"
+   }
+  }
+ }
+}
