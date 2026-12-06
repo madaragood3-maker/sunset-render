@@ -21,7 +21,7 @@ export const headGeometry = () => {
   return HEAD;
 };
 const LIMB = new THREE.BoxGeometry(1, 2, 1);
-const LEG = new THREE.BoxGeometry(0.975, 2, 1); // the two legs touch; a hairline gap reads as the seam
+const LEG = new THREE.BoxGeometry(0.76, 2, 0.92); // two separate legs with a real gap: 1.56 wide at the hips, narrower than the 1.7 torso
 const TORSO = new THREE.BoxGeometry(1.7, 2, 1);
 const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
 const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
@@ -58,7 +58,7 @@ export class Avatar {
       arm.position.set(sx * 0.5, -1, 0);
       this.shoulder[s].add(arm);
       this.lean.add(this.shoulder[s]);
-      this.hip[s].position.set(sx * 0.5, 2, 0);
+      this.hip[s].position.set(sx * 0.4, 2, 0);
       const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
       leg.position.y = -1;
       this.hip[s].add(leg);
