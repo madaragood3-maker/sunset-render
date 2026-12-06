@@ -259,6 +259,33 @@ S(NEXT(), "father", "dusk", [A(0.5, 12.0, 180, who="father", face="neutralTalk",
   vfx=[props(WORLD)], crowds=[CROWD(30, [-9, 5, 9, 20], 180)],
   sfx=[{"type": "riser_fear", "at": 0, "dur": 2.4, "gain": -12}], focus=(0, 4, 12), extent=40)
 
+
+# ---------------------------------------------------------------- camera distance
+# The avatar stands about 7 studs tall. A camera closer than ~9 studs fills the frame with the head,
+# so every shot is pushed back along its own line of sight (the angle and the move are kept).
+FACTOR = {"01_wake": 1.5, "02_outofbed": 2.2, "03_strange": 2.0, "04_tooquiet": 1.6, "05_callparents": 2.4,
+          "06_noanswer": 2.0, "07_early": 2.2, "08_door": 2.2, "09_emptystreet": 1.0, "10_nosound": 1.0,
+          "11_grocery": 1.0, "12_phoneout": 2.2, "13_friendvoice": 2.6, "14_whatsup": 2.6, "15_wherepeople": 1.6,
+          "16_message": 2.4, "17_idk": 2.6, "18_themessage": 2.6, "19_reaction": 2.4, "20_crowdfar": 1.2,
+          "21_backs": 1.2, "22_shout": 1.6, "23_turn": 1.2, "24_advance": 1.2, "25_run": 1.6,
+          "26_slam": 2.2, "27_window": 1.8, "28_father": 1.0}
+
+def widen(sh):
+    k = FACTOR.get(sh["id"], 2.0)
+    for key in sh["camera"]["keys"]:
+        p, t = key["pos"], key["target"]
+        dx, dz = p[0] - t[0], p[2] - t[2]
+        d = (dx * dx + dz * dz) ** 0.5
+        if d < 0.01:
+            continue
+        nd = min(max(d * k, 8.0), 46.0)
+        p[0], p[2] = t[0] + dx / d * nd, t[2] + dz / d * nd
+        p[1] = max(p[1], 3.0)
+    return sh
+
+for _s in shots:
+    widen(_s)
+
 out = {"fps": 30, "width": 1080, "height": 1920, "endHoldFrames": HOLD,
        "audio": "audio/narration.wav",
        "names": ["محمد", "أمي", "أبوي"],
