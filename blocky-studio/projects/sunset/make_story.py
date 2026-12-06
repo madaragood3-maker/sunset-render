@@ -103,13 +103,19 @@ def shop():
           box(11.6, 1.0, 34.0, 2.6, 2.0, 1.4, "#6a5a44")]
     return it
 
-def room(cx, cz, w=9, d=7, h=6):
-    return [box(cx, h / 2, cz - d / 2, w, h, 0.3, "#b8ae9c"), box(cx - w / 2, h / 2, cz, 0.3, h, d, "#a89e8c"),
-            box(cx + w / 2, h / 2, cz, 0.3, h, d, "#a89e8c"), box(cx, 0.06, cz, w, 0.12, d, "#8a7458"),
-            box(cx, h, cz, w, 0.3, d, "#9a9080")]
+def room(cx, cz, w=26, d=24, h=13):
+    """A room the camera can stand inside: 26 x 24 studs, 13 high."""
+    return [box(cx, h / 2, cz - d / 2, w, h, 0.4, "#b8ae9c"), box(cx - w / 2, h / 2, cz, 0.4, h, d, "#a89e8c"),
+            box(cx + w / 2, h / 2, cz, 0.4, h, d, "#a89e8c"), box(cx, 0.06, cz, w, 0.12, d, "#6b5a44"),
+            box(cx, h, cz, w, 0.4, d, "#b3a894"),
+            box(cx, h - 0.5, cz - d / 2 + 0.25, w, 0.5, 0.2, "#8f8578")]
 
-BED = [box(-3.2, 0.9, -1.6, 3.2, 1.8, 5.0, "#6a7a92"), box(-3.2, 2.0, -3.4, 3.2, 0.5, 1.0, "#e8e4dc"),
-       box(-4.9, 1.0, -1.6, 0.3, 2.0, 5.0, "#5a4030")]
+BED = [box(-7.5, 0.7, -1.0, 7.0, 1.4, 11.0, "#5d6d86"), box(-7.5, 1.5, -1.0, 7.0, 0.3, 11.0, "#7a8aa6"),
+       box(-7.5, 1.8, -5.0, 6.2, 0.5, 1.8, "#e8e4dc"), box(-11.2, 1.5, -1.0, 0.4, 3.0, 11.0, "#5a4030")]
+SOFA = [box(6.0, 0.8, -6.0, 9.0, 1.6, 3.6, "#6a5a4a"), box(6.0, 1.8, -7.4, 9.0, 1.6, 0.6, "#7a6a56"),
+        box(6.0, 1.9, -4.4, 9.0, 0.3, 1.2, "#8a7a64")]
+TABLE = [box(2.0, 0.5, -2.0, 3.0, 0.2, 2.0, "#8a7458"), box(2.0, 0.25, -2.0, 0.4, 0.5, 0.4, "#6a5a44"),
+         box(3.6, 0.25, -2.0, 0.4, 0.5, 0.4, "#6a5a44"), box(0.4, 0.25, -2.0, 0.4, 0.5, 0.4, "#6a5a44")]
 WORLD = my_house() + street() + shop()
 PHONE = lambda x, y, z, g=1.2: box(x, y, z, 0.42, 0.8, 0.1, "#101018", glow=g)
 
@@ -151,30 +157,30 @@ CROWD = lambda n, area, facing, mood="stunned", **k: {"palette": "water", "count
                                                      "facing": facing, "seed": 7, "mood": mood, **k}
 
 # ================================================================ 1. waking into a silent house
-S(NEXT(), "wake", "interior", [A(-3.2, -1.6, 20, face="blank", faces=[(cue(0, 2), "worried")], clips=[("rest", 0)])],
-  cam((-0.6, 4.8, 6.4), (-3.0, 3.2, -1.4), (-1.8, 4.2, 4.2), (-3.0, 3.6, -1.4), 44),
-  vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
-S(NEXT(), "outofbed", "interior", [A(-2.4, 0.4, 15, face="worried", clips=[("walk", 0)],
-                                    path=[(0.0, (-2.4, 0.4)), (1.0, (-2.0, 3.6))])],
-  cam((-1.4, 3.6, 5.0), (-2.4, 3.2, 0.6), (-2.2, 3.5, 3.4), (-2.2, 3.4, 2.0), 42, shake=HAND(28)),
-  vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
-S(NEXT(), "strange", "interior", [A(0, 2.4, 0, face="worried", clips=[("walk", 0)])],
-  cam((0.5, 3.8, 9.0), (0, 3.4, 2.4), (0.2, 3.6, 6.4), (0, 3.4, 2.4), 50),
-  vfx=[props(room(0, 4, 9, 9) + [box(0, 2.2, 8.2, 2.0, 4.4, 0.2, "#4a3a2c")])], focus=(0, 3, 2), extent=14)
-S(NEXT(), "tooquiet", "interior", [A(-1.2, 4.6, 12, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
-  cam((-3.6, 5.2, 9.4), (0.4, 3.0, 4.4), (-3.0, 4.9, 7.6), (0.4, 3.2, 4.4), 56),
-  vfx=[props(room(0, 4, 10, 9) + [box(3.2, 1.0, 8.4, 3.2, 2.0, 1.2, "#6a7a92")])], focus=(0, 3, 4), extent=16)
-S(NEXT(), "callparents", "interior", [A(0, 3.4, 0, face="worried", clips=[("rest", 0)], talk=T(3))],
-  cam((2.4, 4.0, 8.4), (0, 3.6, 3.4), (1.4, 3.9, 6.6), (0, 3.6, 3.4), 46, shake=HAND(40)),
-  vfx=[props(room(0, 4, 9, 9))], focus=(0, 3, 3), extent=14)
-S(NEXT(), "noanswer", "interior", [A(0, 2.4, 0, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
-  cam((0.0, 5.4, 10.6), (0, 3.0, 2.4), (0.0, 4.9, 8.0), (0, 3.2, 2.4), 58),
-  vfx=[props(room(0, 4, 9, 9))], focus=(0, 3, 2), extent=16)
-S(NEXT(), "early", "interior", [A(-2.0, 5.2, 210, face="worried", faces=[(cue(6, 2), "blank")],
+S(NEXT(), "wake", "interior", [A(-1.6, 2.0, 35, face="blank", faces=[(cue(0, 2), "worried")], clips=[("rest", 0)])],
+  cam((0.6, 4.4, 12.0), (-1.6, 3.4, 1.6), (0.0, 4.2, 9.6), (-1.6, 3.5, 1.6), 44),
+  vfx=[props(room(0, 0) + BED)], focus=(-2, 3, 2), extent=18)
+S(NEXT(), "outofbed", "interior", [A(-2.2, 0.5, 20, face="worried", clips=[("walk", 0)],
+                                    path=[(0.0, (-2.2, 0.5)), (1.0, (-1.2, 5.0))])],
+  cam((1.2, 4.4, 13.0), (-1.6, 3.3, 2.5), (0.8, 4.2, 11.2), (-1.6, 3.4, 2.5), 44, shake=HAND(28)),
+  vfx=[props(room(0, 0) + BED)], focus=(-2, 3, 2), extent=18)
+S(NEXT(), "strange", "interior", [A(0.5, 6.0, 15, face="worried", clips=[("walk", 0)],
+                                    path=[(0.0, (0.5, 5.0)), (1.0, (0.5, 7.6))])],
+  cam((2.6, 4.4, 19.0), (0.5, 3.3, 7.0), (2.2, 4.2, 17.0), (0.5, 3.4, 7.0), 46),
+  vfx=[props(room(0, 8) + [box(0.5, 3.0, -4.5, 4.4, 6.0, 0.25, "#3a2e22")])], focus=(0, 3, 6), extent=20)
+S(NEXT(), "tooquiet", "interior", [A(-1.0, 5.0, 25, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
+  cam((-4.0, 5.0, 17.0), (0.5, 3.2, 5.0), (-3.4, 4.7, 15.0), (0.5, 3.3, 5.0), 48),
+  vfx=[props(room(0, 6) + SOFA + TABLE)], focus=(0, 3, 4), extent=22)
+S(NEXT(), "callparents", "interior", [A(0.0, 6.0, 30, face="worried", clips=[("rest", 0)], talk=T(3))],
+  cam((3.4, 4.4, 17.0), (0.0, 3.4, 6.0), (2.8, 4.2, 15.0), (0.0, 3.4, 6.0), 44, shake=HAND(40)),
+  vfx=[props(room(0, 6) + SOFA + TABLE)], focus=(0, 3, 6), extent=20)
+S(NEXT(), "noanswer", "interior", [A(0.0, 6.0, 30, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
+  cam((2.2, 4.6, 15.0), (0.0, 3.4, 6.0), (1.8, 4.4, 13.4), (0.0, 3.4, 6.0), 46),
+  vfx=[props(room(0, 6) + SOFA + TABLE)], focus=(0, 3, 6), extent=20)
+S(NEXT(), "early", "interior", [A(-1.0, 6.0, 340, face="worried", faces=[(cue(6, 2), "blank")],
                                    clips=[("shrugOut", 0)])],
-  cam((-0.4, 3.8, 10.4), (-2.0, 3.4, 5.2), (-0.8, 3.6, 8.4), (-2.0, 3.5, 5.2), 48),
-  vfx=[props(room(0, 5, 10, 9) + [box(-3.6, 1.0, 9.4, 3.0, 2.0, 1.2, "#8a7a66"),
-                                   box(-3.6, 2.1, 9.4, 3.2, 0.2, 1.4, "#c9c4ba")])], focus=(-2, 3, 5), extent=16)
+  cam((-3.6, 4.4, 16.0), (-1.0, 3.4, 6.0), (-3.0, 4.2, 14.2), (-1.0, 3.4, 6.0), 46),
+  vfx=[props(room(0, 6) + SOFA + TABLE)], focus=(-1, 3, 6), extent=20)
 # ================================================================ 2. the door, the empty street
 S(NEXT(), "door", "morning", [A(-4.6, 2.2, 180, face="hollowShock", clips=[("pushDoor", 0)])],
   cam((-3.6, 3.6, 9.6), (-4.6, 3.2, 1.6), (-4.0, 3.4, 6.4), (-4.6, 3.2, 1.6), 48),
@@ -249,11 +255,12 @@ S(NEXT(), "slam", "morning", [A(-3.0, 1.2, 160, face="hollowShock", clips=[("pus
   sfx=[{"type": "hit", "at": 0, "gain": -2}, {"type": "whoosh_quick", "at": 0, "gain": -8}],
   focus=(-4, 3, 2), extent=16)
 # ================================================================ 4. the window
-S(NEXT(), "window", "dusk", [A(3.6, 1.8, 170, face="hollowShock", look=(0.0, -0.02), clips=[("rest", 0)])],
-  cam((1.0, 4.4, 6.6), (3.8, 4.2, 1.4), (2.0, 4.2, 5.0), (3.8, 4.2, 1.4), 44),
-  vfx=[props(room(0, 4, 10, 8) + [box(3.6, 4.6, 0.18, 3.0, 2.6, 0.14, WIN, glow=0.55),
-                                   box(3.6, 6.0, 0.24, 3.2, 0.2, 0.2, "#8a7a66")])],
-  sfx=[{"type": "click", "at": 4, "gain": -14}], focus=(3.6, 4, 2), extent=18)
+S(NEXT(), "window", "dusk", [A(0.0, -3.0, 180, face="hollowShock", look=(0.0, -0.02), clips=[("rest", 0)])],
+  cam((1.6, 4.4, 6.0), (0.0, 3.6, -3.0), (1.2, 4.2, 4.4), (0.0, 3.6, -3.0), 46),
+  vfx=[props(room(0, 4, 24, 20, 13) + [box(0.0, 4.8, -5.9, 4.4, 3.6, 0.2, WIN, glow=0.6),
+                                        box(0.0, 6.7, -5.85, 4.8, 0.25, 0.3, "#8a7a66"),
+                                        box(0.0, 2.9, -5.85, 4.8, 0.25, 0.3, "#8a7a66")])],
+  sfx=[{"type": "click", "at": 4, "gain": -14}], focus=(0, 4, -3), extent=18)
 S(NEXT(), "father", "dusk", [A(0.5, 8.0, 180, who="father", face="neutralTalk",
                                 faces=[(cue(19, 6), "bigHappy")], clips=[("rest", 0)])],
   cam((2.8, 5.6, 1.0), (0.5, 4.2, 8.0), (7.5, 11.0, 5.0), (0.0, 4.2, 14.0), 42, ease="easeInOutSine"),
@@ -264,12 +271,11 @@ S(NEXT(), "father", "dusk", [A(0.5, 8.0, 180, who="father", face="neutralTalk",
 # ---------------------------------------------------------------- camera distance
 # The avatar stands about 7 studs tall. A camera closer than ~9 studs fills the frame with the head,
 # so every shot is pushed back along its own line of sight (the angle and the move are kept).
-FACTOR = {"01_wake": 1.5, "02_outofbed": 2.9, "03_strange": 2.4, "04_tooquiet": 1.6, "05_callparents": 2.4,
-          "06_noanswer": 1.2, "07_early": 2.2, "08_door": 2.2, "09_emptystreet": 1.0, "10_nosound": 1.0,
+FACTOR = {"08_door": 2.2, "09_emptystreet": 1.0, "10_nosound": 1.0,
           "11_grocery": 1.0, "12_phoneout": 2.2, "13_friendvoice": 2.6, "14_whatsup": 2.6, "15_wherepeople": 1.6,
           "16_message": 2.4, "17_idk": 2.6, "18_themessage": 2.6, "19_reaction": 2.4, "20_crowdfar": 1.2,
           "21_backs": 1.2, "22_shout": 1.6, "23_turn": 1.2, "24_advance": 1.2, "25_run": 1.6,
-          "26_slam": 2.2, "27_window": 1.8}
+          "26_slam": 2.2}
 
 def widen(sh):
     if sh["id"] not in FACTOR:
