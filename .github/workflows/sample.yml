@@ -37,7 +37,7 @@ jobs:
           npx remotion render src/index.ts Final out/sample.mp4 \
             --props=./projects/sunset/final.json \
             --frames=${{ github.event.inputs.start }}-${{ github.event.inputs.end }} \
-            --scale=0.6667 --gl=swangle --crf=18 --concurrency=2 --timeout=180000
+            --scale=0.5 --gl=swangle --crf=18 --concurrency=2 --timeout=180000
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate \
             -show_entries format=duration -of default=noprint_wrappers=1 out/sample.mp4
       - uses: actions/upload-artifact@v4
