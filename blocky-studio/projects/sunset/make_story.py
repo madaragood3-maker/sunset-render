@@ -230,18 +230,18 @@ S(NEXT(), "shout", "empty", [A(2.0, 32.0, 0, face="scream", clips=[("rest", 0)],
   cam((2.8, 4.2, 26.6), (2.0, 3.8, 32.0), (2.4, 4.0, 29.0), (2.0, 3.9, 32.0), 44),
   vfx=[props(WORLD)], crowds=[CROWD(26, [-6, 44, 6, 58], 180)], focus=(2, 3, 32), extent=26)
 S(NEXT(), "turn", "empty", [],
-  cam((2.0, 3.0, 45.0), (2.0, 2.8, 53.0), (2.0, 2.9, 47.0), (2.0, 2.8, 53.0), 34),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-6, 44, 6, 58], 0, "panic")],
+  cam((2.0, 3.2, 28.0), (2.0, 2.8, 52.0), (2.0, 3.0, 31.0), (2.0, 2.8, 52.0), 30),
+  vfx=[props(WORLD)], crowds=[CROWD(26, [-8, 44, 8, 60], 0, "panic")],
   sfx=[{"type": "hit", "at": 0, "gain": -3}, {"type": "crowd_panic", "at": 0, "dur": 2.0, "gain": -10}],
   focus=(2, 2, 52), extent=26)
 S(NEXT(), "advance", "empty", [],
-  cam((2.0, 2.0, 38.0), (2.0, 2.4, 52.0), (2.0, 1.8, 32.0), (2.0, 2.4, 52.0), 36),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 38, 9, 60], 0, "panic", walk=0.9, speed=0.5)],
+  cam((2.0, 2.2, 26.0), (2.0, 2.4, 52.0), (2.0, 2.0, 23.0), (2.0, 2.4, 52.0), 34),
+  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 44, 9, 62], 0, "panic", walk=0.9, speed=0.3)],
   focus=(2, 2, 48), extent=34)
 S(NEXT(), "run", "empty", [A(2.0, 18.0, 180, face="hollowShock", clips=[("runLeaning", 0)],
                               path=[(0.0, (2.0, 18.0)), (1.0, (2.0, 4.0))])],
   cam((4.8, 2.4, 12.0), (2.0, 3.0, 18.0), (4.2, 2.6, 8.0), (2.0, 3.0, 13.0), 40, shake=HAND(50)),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 30, 9, 60], 0, "panic", walk=0.9, speed=0.55)],
+  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 40, 9, 64], 0, "panic", walk=0.9, speed=0.2)],
   focus=(2, 3, 16), extent=26)
 S(NEXT(), "slam", "morning", [A(-3.0, 1.2, 160, face="hollowShock", clips=[("pushDoor", 0)])],
   cam((-2.4, 3.4, 8.6), (-4.6, 3.2, 1.2), (-2.8, 3.2, 6.2), (-4.6, 3.2, 1.2), 46, shake=HAND(24)),
