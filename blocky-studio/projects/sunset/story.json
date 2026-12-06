@@ -3,10 +3,7 @@
  "width": 1080,
  "height": 1920,
  "endHoldFrames": 36,
- "audio": {
-  "src": "audio/narration.wav",
-  "volume": 1.0
- },
+ "audio": "audio/narration.wav",
  "names": [
   "محمد",
   "أمي",

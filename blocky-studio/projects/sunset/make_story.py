@@ -259,7 +259,7 @@ S(NEXT(), "father", "dusk", [A(0.5, 12.0, 180, who="father", face="neutralTalk",
   sfx=[{"type": "riser_fear", "at": 0, "dur": 2.4, "gain": -12}], focus=(0, 4, 12), extent=40)
 
 out = {"fps": 30, "width": 1080, "height": 1920, "endHoldFrames": HOLD,
-       "audio": {"src": "audio/narration.wav", "volume": 1.0},
+       "audio": "audio/narration.wav",
        "names": ["محمد", "أمي", "أبوي"],
        "shots": shots}
 json.dump(out, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
