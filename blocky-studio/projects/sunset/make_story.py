@@ -105,7 +105,8 @@ def shop():
 
 def room(cx, cz, w=9, d=7, h=6):
     return [box(cx, h / 2, cz - d / 2, w, h, 0.3, "#b8ae9c"), box(cx - w / 2, h / 2, cz, 0.3, h, d, "#a89e8c"),
-            box(cx + w / 2, h / 2, cz, 0.3, h, d, "#a89e8c"), box(cx, 0.06, cz, w, 0.12, d, "#8a7458")]
+            box(cx + w / 2, h / 2, cz, 0.3, h, d, "#a89e8c"), box(cx, 0.06, cz, w, 0.12, d, "#8a7458"),
+            box(cx, h, cz, w, 0.3, d, "#9a9080")]
 
 BED = [box(-3.2, 0.9, -1.6, 3.2, 1.8, 5.0, "#6a7a92"), box(-3.2, 2.0, -3.4, 3.2, 0.5, 1.0, "#e8e4dc"),
        box(-4.9, 1.0, -1.6, 0.3, 2.0, 5.0, "#5a4030")]
@@ -153,14 +154,14 @@ CROWD = lambda n, area, facing, mood="stunned", **k: {"palette": "water", "count
 S(NEXT(), "wake", "interior", [A(-3.2, -1.6, 20, face="blank", faces=[(cue(0, 2), "worried")], clips=[("rest", 0)])],
   cam((-0.6, 4.8, 6.4), (-3.0, 3.2, -1.4), (-1.8, 4.2, 4.2), (-3.0, 3.6, -1.4), 44),
   vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
-S(NEXT(), "outofbed", "interior", [A(-2.4, 0.4, 160, face="worried", clips=[("walk", 0)],
+S(NEXT(), "outofbed", "interior", [A(-2.4, 0.4, 15, face="worried", clips=[("walk", 0)],
                                     path=[(0.0, (-2.4, 0.4)), (1.0, (-2.0, 3.6))])],
   cam((-1.4, 3.6, 5.0), (-2.4, 3.2, 0.6), (-2.2, 3.5, 3.4), (-2.2, 3.4, 2.0), 42, shake=HAND(28)),
   vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
 S(NEXT(), "strange", "interior", [A(0, 2.4, 0, face="worried", clips=[("walk", 0)])],
   cam((1.2, 3.6, 8.0), (0, 3.4, 2.4), (0.6, 3.3, 5.6), (0, 3.4, 2.4), 54),
   vfx=[props(room(0, 4, 9, 9) + [box(0, 2.2, 8.2, 2.0, 4.4, 0.2, "#4a3a2c")])], focus=(0, 3, 2), extent=14)
-S(NEXT(), "tooquiet", "interior", [A(-1.2, 4.6, 200, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
+S(NEXT(), "tooquiet", "interior", [A(-1.2, 4.6, 12, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
   cam((-3.6, 5.2, 9.4), (0.4, 3.0, 4.4), (-3.0, 4.9, 7.6), (0.4, 3.2, 4.4), 56),
   vfx=[props(room(0, 4, 10, 9) + [box(3.2, 1.0, 8.4, 3.2, 2.0, 1.2, "#6a7a92")])], focus=(0, 3, 4), extent=16)
 S(NEXT(), "callparents", "interior", [A(0, 3.4, 0, face="worried", clips=[("rest", 0)], talk=T(3))],
@@ -178,7 +179,7 @@ S(NEXT(), "early", "interior", [A(-2.0, 5.2, 210, face="worried", faces=[(cue(6,
 S(NEXT(), "door", "morning", [A(-4.6, 1.6, 0, face="hollowShock", clips=[("pushDoor", 0)])],
   cam((-3.4, 3.2, 8.6), (-4.6, 3.4, 1.6), (-3.8, 3.0, 5.4), (-4.6, 3.6, 1.6), 50),
   vfx=[props(my_house() + [box(-4.6, 2.4, 0.4, 3.4, 4.8, 0.2, DOOR,
-        move={"to": [-6.4, 2.4, 2.4], "f0": 0, "f1": 16, "ease": "easeOutQuad"})])],
+        move={"to": [-7.6, 2.4, 2.2], "f0": 0, "f1": 16, "ease": "easeOutQuad"})])],
   sfx=[{"type": "whoosh_air", "at": 2, "gain": -6}], focus=(-4, 3, 2), extent=16)
 S(NEXT(), "emptystreet", "empty", [],
   cam((0, 9.0, 2.0), (0, 4.0, 40.0), (0, 7.2, 10.0), (0, 4.0, 44.0), 52),
@@ -188,7 +189,7 @@ S(NEXT(), "nosound", "empty", [],
   vfx=[props(WORLD)], focus=(0, 2, 26), extent=40)
 S(NEXT(), "grocery", "empty", [A(2.0, 22.0, 90, face="worried", clips=[("walk", 0)],
                                    path=[(0.0, (2.0, 22.0)), (1.0, (8.6, 30.6))])],
-  cam((-1.0, 3.4, 20.0), (7.0, 3.0, 30.0), (2.0, 3.2, 23.0), (8.0, 3.0, 32.0), 48),
+  cam((11.0, 3.6, 34.0), (5.0, 3.4, 26.0), (10.0, 3.4, 31.0), (6.0, 3.4, 28.0), 46),
   vfx=[props(WORLD)], focus=(7, 3, 30), extent=34)
 S(NEXT(), "phoneout", "empty", [A(8.2, 31.0, 200, face="worried", look=(0.0, 0.03), clips=[("rest", 0)])],
   cam((6.4, 4.4, 27.0), (8.2, 3.8, 31.0), (7.0, 4.2, 28.4), (8.2, 3.9, 31.0), 42, shake=HAND(34)),
@@ -253,10 +254,10 @@ S(NEXT(), "window", "dusk", [A(3.6, 1.8, 170, face="hollowShock", look=(0.0, -0.
   vfx=[props(room(0, 4, 10, 8) + [box(3.6, 4.6, 0.18, 3.0, 2.6, 0.14, WIN, glow=0.55),
                                    box(3.6, 6.0, 0.24, 3.2, 0.2, 0.2, "#8a7a66")])],
   sfx=[{"type": "click", "at": 4, "gain": -14}], focus=(3.6, 4, 2), extent=18)
-S(NEXT(), "father", "dusk", [A(0.5, 12.0, 180, who="father", face="neutralTalk",
+S(NEXT(), "father", "dusk", [A(0.5, 9.0, 180, who="father", face="neutralTalk",
                                 faces=[(cue(19, 6), "bigHappy")], clips=[("rest", 0)])],
-  cam((4.6, 6.2, 1.6), (0.5, 3.6, 12.0), (7.0, 10.0, 5.0), (0.0, 4.0, 14.0), 42, ease="easeInOutSine"),
-  vfx=[props(WORLD)], crowds=[CROWD(30, [-9, 5, 9, 20], 180)],
+  cam((2.2, 3.8, 2.2), (0.5, 3.5, 9.0), (7.5, 10.5, 5.0), (0.0, 4.0, 14.0), 44, ease="easeInOutSine"),
+  vfx=[props(WORLD)], crowds=[CROWD(16, [-12, 7, 12, 24], 180)],
   sfx=[{"type": "riser_fear", "at": 0, "dur": 2.4, "gain": -12}], focus=(0, 4, 12), extent=40)
 
 
@@ -268,10 +269,12 @@ FACTOR = {"01_wake": 1.5, "02_outofbed": 2.2, "03_strange": 2.0, "04_tooquiet": 
           "11_grocery": 1.0, "12_phoneout": 2.2, "13_friendvoice": 2.6, "14_whatsup": 2.6, "15_wherepeople": 1.6,
           "16_message": 2.4, "17_idk": 2.6, "18_themessage": 2.6, "19_reaction": 2.4, "20_crowdfar": 1.2,
           "21_backs": 1.2, "22_shout": 1.6, "23_turn": 1.2, "24_advance": 1.2, "25_run": 1.6,
-          "26_slam": 2.2, "27_window": 1.8, "28_father": 1.0}
+          "26_slam": 2.2, "27_window": 1.8}
 
 def widen(sh):
-    k = FACTOR.get(sh["id"], 2.0)
+    if sh["id"] not in FACTOR:
+        return sh
+    k = FACTOR[sh["id"]]
     for key in sh["camera"]["keys"]:
         p, t = key["pos"], key["target"]
         dx, dz = p[0] - t[0], p[2] - t[2]
