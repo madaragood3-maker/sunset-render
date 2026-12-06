@@ -7,7 +7,7 @@ permissions:
 
 env:
   TOTAL: 2370
-  CHUNK: 149
+  CHUNK: 200
   PROJECT: projects/sunset
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -73,7 +73,7 @@ jobs:
         run: |
           ls -l parts
           : > list.txt
-          for i in $(seq 0 15); do echo "file 'parts/part-$i.mp4'" >> list.txt; done
+          for i in $(seq 0 11); do echo "file 'parts/part-$i.mp4'" >> list.txt; done
           cat list.txt
           mkdir -p out
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy out/final.mp4
