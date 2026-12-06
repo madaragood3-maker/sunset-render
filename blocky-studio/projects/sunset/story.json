@@ -18840,7 +18840,7 @@
      "character": "father",
      "pos": [
       0.5,
-      9.0
+      8.0
      ],
      "yaw": 180,
      "faces": [
@@ -19723,11 +19723,24 @@
    "crowds": [
     {
      "palette": "water",
-     "count": 16,
+     "count": 9,
      "area": [
-      -12,
-      12,
-      12,
+      -13,
+      11,
+      -3.2,
+      26
+     ],
+     "facing": 180,
+     "seed": 7,
+     "mood": "stunned"
+    },
+    {
+     "palette": "water",
+     "count": 9,
+     "area": [
+      3.2,
+      11,
+      13,
       26
      ],
      "facing": 180,
