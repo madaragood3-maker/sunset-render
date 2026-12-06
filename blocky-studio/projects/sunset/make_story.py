@@ -130,7 +130,7 @@ def A(x, z, yaw=0, who="hero", face="worried", faces=(), clips=(), talk=None, lo
     if clips: a["clips"] = [{"clip": cl, "at": at} for cl, at in clips]
     if talk is not None: a["talk"] = talk
     if look: a["look"] = list(look)
-    if path: a["path"] = [{"word": w, "pos": list(p)} for w, p in path]
+    if path: a["path"] = [{"u": u, "pos": list(p)} for u, p in path]
     a.update(kw)
     return a
 
@@ -145,6 +145,7 @@ def HAND(n=40, amp=(0.18, 0.24)):
 
 T = lambda line: [cue(line), last(line)]
 NEXT = lambda: CUES[len(shots)]
+ENDF = lambda: max(6, LEN[len(shots)] - 1)  # last local frame of this shot
 CROWD = lambda n, area, facing, mood="stunned", **k: {"palette": "water", "count": n, "area": area,
                                                      "facing": facing, "seed": 7, "mood": mood, **k}
 
@@ -153,7 +154,7 @@ S(NEXT(), "wake", "interior", [A(-3.2, -1.6, 20, face="blank", faces=[(cue(0, 2)
   cam((-0.6, 4.8, 6.4), (-3.0, 3.2, -1.4), (-1.8, 4.2, 4.2), (-3.0, 3.6, -1.4), 44),
   vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
 S(NEXT(), "outofbed", "interior", [A(-2.4, 0.4, 160, face="worried", clips=[("walk", 0)],
-                                    path=[(CUES[1], (-2.4, 0.4)), (CUES[1] + 5, (-2.0, 3.4))])],
+                                    path=[(0.0, (-2.4, 0.4)), (1.0, (-2.0, 3.6))])],
   cam((-1.4, 3.6, 5.0), (-2.4, 3.2, 0.6), (-2.2, 3.5, 3.4), (-2.2, 3.4, 2.0), 42, shake=HAND(28)),
   vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
 S(NEXT(), "strange", "interior", [A(0, 2.4, 0, face="worried", clips=[("walk", 0)])],
@@ -186,7 +187,7 @@ S(NEXT(), "nosound", "empty", [],
   cam((-6.0, 1.6, 18.0), (6.0, 1.2, 30.0), (-4.0, 1.8, 24.0), (8.0, 1.4, 34.0), 44, shake=HAND(36)),
   vfx=[props(WORLD)], focus=(0, 2, 26), extent=40)
 S(NEXT(), "grocery", "empty", [A(2.0, 22.0, 90, face="worried", clips=[("walk", 0)],
-                                   path=[(CUES[10], (2.0, 22.0)), (CUES[10] + 8, (7.0, 29.0))])],
+                                   path=[(0.0, (2.0, 22.0)), (1.0, (8.6, 30.6))])],
   cam((-1.0, 3.4, 20.0), (7.0, 3.0, 30.0), (2.0, 3.2, 23.0), (8.0, 3.0, 32.0), 48),
   vfx=[props(WORLD)], focus=(7, 3, 30), extent=34)
 S(NEXT(), "phoneout", "empty", [A(8.2, 31.0, 200, face="worried", look=(0.0, 0.03), clips=[("rest", 0)])],
@@ -237,7 +238,7 @@ S(NEXT(), "advance", "empty", [],
   vfx=[props(WORLD)], crowds=[CROWD(34, [-8, 26, 8, 56], 0, "panic", walk=0.95, speed=1.2)],
   focus=(2, 2, 48), extent=34)
 S(NEXT(), "run", "empty", [A(2.0, 18.0, 180, face="hollowShock", clips=[("runLeaning", 0)],
-                              path=[(CUES[24], (2.0, 18.0)), (CUES[24] + 6, (2.0, 5.0))])],
+                              path=[(0.0, (2.0, 18.0)), (1.0, (2.0, 4.0))])],
   cam((4.8, 2.4, 12.0), (2.0, 3.0, 18.0), (4.2, 2.6, 8.0), (2.0, 3.0, 13.0), 40, shake=HAND(50)),
   vfx=[props(WORLD)], crowds=[CROWD(34, [-8, 18, 8, 58], 0, "panic", walk=1.0, speed=1.45)],
   focus=(2, 3, 16), extent=26)
