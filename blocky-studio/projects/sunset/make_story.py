@@ -187,8 +187,11 @@ S(NEXT(), "early", "interior", [A(-1.0, 6.0, 340, face="worried", faces=[(cue(6,
   cam((-3.6, 4.4, 16.0), (-1.0, 3.4, 6.0), (-3.0, 4.2, 14.2), (-1.0, 3.4, 6.0), 46),
   vfx=[props(room(0, 6) + SOFA + TABLE)], focus=(-1, 3, 6), extent=20)
 # ================================================================ 2. the door, the empty street
+# The grocery is a solid 8x10 box at x 7.4..15.4, z 29..39, so he stands OUTSIDE it at (5.4, 32),
+# facing the street (yaw 265 = facing -x), and every camera sits on the street side.
+SHOPDOOR = (5.4, 32.0)
 S(NEXT(), "door", "morning", [A(-4.6, 2.2, 180, face="hollowShock", clips=[("pushDoor", 0)])],
-  cam((-3.6, 3.6, 9.6), (-4.6, 3.2, 1.6), (-4.0, 3.4, 6.4), (-4.6, 3.2, 1.6), 48),
+  cam((-2.8, 3.6, 10.0), (-4.6, 3.0, 1.8), (-3.4, 3.4, 8.0), (-4.6, 3.0, 1.8), 52),
   vfx=[props(my_house() + [box(-7.6, 2.4, 1.8, 3.4, 4.8, 0.2, DOOR, rotY=38),
                             box(-4.6, 2.4, 0.12, 3.4, 4.8, 0.1, "#fff4d8", glow=1.0)])],
   sfx=[{"type": "whoosh_air", "at": 2, "gain": -6}], focus=(-4, 3, 2), extent=16)
@@ -198,64 +201,64 @@ S(NEXT(), "emptystreet", "empty", [],
 S(NEXT(), "nosound", "empty", [],
   cam((-6.0, 1.6, 18.0), (6.0, 1.2, 30.0), (-4.0, 1.8, 24.0), (8.0, 1.4, 34.0), 44, shake=HAND(36)),
   vfx=[props(WORLD)], focus=(0, 2, 26), extent=40)
-S(NEXT(), "grocery", "empty", [A(2.0, 22.0, 90, face="worried", clips=[("walk", 0)],
-                                   path=[(0.0, (2.0, 22.0)), (1.0, (8.6, 30.6))])],
-  cam((6.0, 3.8, 40.0), (5.5, 3.4, 26.0), (6.6, 3.6, 36.0), (5.8, 3.4, 28.0), 44),
-  vfx=[props(WORLD)], focus=(7, 3, 30), extent=34)
-S(NEXT(), "phoneout", "empty", [A(8.2, 31.0, 200, face="worried", look=(0.0, 0.03), clips=[("rest", 0)])],
-  cam((6.4, 4.4, 27.0), (8.2, 3.8, 31.0), (7.0, 4.2, 28.4), (8.2, 3.9, 31.0), 42, shake=HAND(34)),
-  vfx=[props(WORLD + [PHONE(8.2, 3.7, 30.7)])], focus=(8, 4, 31), extent=16)
-S(NEXT(), "friendvoice", "empty", [A(8.2, 31.0, 200, face="worried", look=(0.01, 0.0), clips=[("rest", 0)])],
-  cam((6.8, 4.2, 28.2), (8.2, 3.9, 31.0), (7.3, 4.0, 29.4), (8.2, 3.9, 31.0), 38, shake=HAND(46)),
-  vfx=[props(WORLD + [PHONE(8.2, 3.7, 30.7, 0.8)])], focus=(8, 4, 31), extent=12)
-S(NEXT(), "whatsup", "empty", [A(8.2, 31.0, 200, face="worried", clips=[("rest", 0)], talk=T(11))],
-  cam((6.2, 4.2, 27.6), (8.2, 3.9, 31.0), (7.0, 4.0, 28.8), (8.2, 3.9, 31.0), 40, shake=HAND(40)),
-  vfx=[props(WORLD + [PHONE(8.2, 3.7, 30.7, 0.8)])], focus=(8, 4, 31), extent=12)
-S(NEXT(), "wherepeople", "empty", [A(8.2, 31.0, 200, face="worried", clips=[("rest", 0)], talk=T(11))],
-  cam((4.6, 5.0, 24.0), (8.4, 3.6, 31.0), (5.6, 4.6, 26.0), (8.4, 3.6, 31.0), 46, shake=HAND(40)),
-  vfx=[props(WORLD)], focus=(8, 4, 31), extent=20)
-S(NEXT(), "message", "empty", [A(8.2, 31.0, 200, face="hollowShock", look=(0.0, 0.05), clips=[("rest", 0)])],
-  cam((7.6, 4.0, 29.6), (8.15, 3.8, 30.8), (7.8, 3.95, 29.9), (8.15, 3.8, 30.8), 24),
-  vfx=[props(WORLD + [PHONE(8.2, 3.72, 30.7, 1.6)])], focus=(8, 4, 31), extent=6)
-S(NEXT(), "idk", "empty", [A(8.2, 31.0, 200, face="hollowShock", faces=[(cue(12, 2), "hollowShock")],
+S(NEXT(), "grocery", "empty", [A(2.0, 22.0, 75, face="worried", clips=[("walk", 0)],
+                                   path=[(0.0, (2.0, 22.0)), (1.0, (5.4, 31.0))])],
+  cam((1.0, 3.4, 10.0), (4.0, 3.2, 24.0), (1.6, 3.2, 12.0), (4.6, 3.2, 26.0), 46),
+  vfx=[props(WORLD)], focus=(5, 3, 30), extent=34)
+S(NEXT(), "phoneout", "empty", [A(5.4, 32.0, 265, face="worried", look=(0.0, 0.03), clips=[("rest", 0)])],
+  cam((-7.6, 4.0, 33.2), (5.4, 3.6, 32.0), (-7.0, 3.8, 32.6), (5.4, 3.7, 32.0), 44, shake=HAND(34)),
+  vfx=[props(WORLD + [PHONE(5.0, 3.8, 31.7)])], focus=(5, 4, 32), extent=18)
+S(NEXT(), "friendvoice", "empty", [A(5.4, 32.0, 265, face="worried", look=(0.01, 0.0), clips=[("rest", 0)])],
+  cam((-5.6, 4.2, 32.8), (5.4, 3.7, 32.0), (-5.2, 4.0, 32.4), (5.4, 3.7, 32.0), 42, shake=HAND(46)),
+  vfx=[props(WORLD + [PHONE(5.0, 3.8, 31.7, 0.8)])], focus=(5, 4, 32), extent=16)
+S(NEXT(), "whatsup", "empty", [A(5.4, 32.0, 265, face="worried", clips=[("rest", 0)], talk=T(11))],
+  cam((-4.6, 4.0, 32.6), (5.4, 3.7, 32.0), (-4.2, 3.9, 32.2), (5.4, 3.7, 32.0), 40, shake=HAND(40)),
+  vfx=[props(WORLD + [PHONE(5.0, 3.8, 31.7, 0.8)])], focus=(5, 4, 32), extent=16)
+S(NEXT(), "wherepeople", "empty", [A(5.4, 32.0, 265, face="worried", clips=[("rest", 0)], talk=T(11))],
+  cam((-7.6, 4.4, 33.4), (5.4, 3.7, 32.0), (-7.0, 4.2, 32.8), (5.4, 3.7, 32.0), 46, shake=HAND(40)),
+  vfx=[props(WORLD)], focus=(5, 4, 32), extent=22)
+S(NEXT(), "message", "empty", [A(5.4, 32.0, 265, face="hollowShock", look=(0.0, 0.05), clips=[("rest", 0)])],
+  cam((1.6, 3.9, 32.3), (5.3, 3.8, 32.0), (1.9, 3.85, 32.2), (5.3, 3.8, 32.0), 30),
+  vfx=[props(WORLD + [PHONE(5.0, 3.82, 31.7, 1.6)])], focus=(5, 4, 32), extent=8)
+S(NEXT(), "idk", "empty", [A(5.4, 32.0, 265, face="hollowShock",
                                 clips=[("rest", 0)], look=(0.0, 0.04))],
-  cam((7.0, 4.4, 29.0), (8.2, 3.95, 31.0), (7.4, 4.1, 29.6), (8.2, 3.95, 31.0), 30, shake=HAND(44)),
-  vfx=[props(WORLD + [PHONE(8.2, 3.7, 30.7, 1.2)])], focus=(8, 4, 31), extent=8)
-S(NEXT(), "themessage", "empty", [A(8.2, 31.0, 200, face="hollowShock", look=(0.0, 0.05), clips=[("rest", 0)])],
-  cam((7.75, 3.95, 29.9), (8.15, 3.78, 30.8), (7.85, 3.9, 30.0), (8.15, 3.78, 30.8), 22),
-  vfx=[props(WORLD + [PHONE(8.2, 3.72, 30.7, 1.8)])],
+  cam((-3.6, 4.1, 32.5), (5.4, 3.8, 32.0), (-3.2, 3.95, 32.2), (5.4, 3.8, 32.0), 36, shake=HAND(44)),
+  vfx=[props(WORLD + [PHONE(5.0, 3.8, 31.7, 1.2)])], focus=(5, 4, 32), extent=12)
+S(NEXT(), "themessage", "empty", [A(5.4, 32.0, 265, face="hollowShock", look=(0.0, 0.05), clips=[("rest", 0)])],
+  cam((0.6, 3.85, 32.15), (5.2, 3.8, 32.0), (0.9, 3.82, 32.1), (5.2, 3.8, 32.0), 26),
+  vfx=[props(WORLD + [PHONE(5.0, 3.82, 31.7, 1.8)])],
   sfx=[{"type": "hit", "at": 0, "gain": -2}, {"type": "riser_fear", "at": 0, "dur": 1.6, "gain": -14}],
-  focus=(8, 4, 31), extent=6)
-S(NEXT(), "reaction", "empty", [A(8.2, 31.0, 200, face="hollowShock", look=(0.03, -0.03),
+  focus=(5, 4, 32), extent=8)
+S(NEXT(), "reaction", "empty", [A(5.4, 32.0, 265, face="hollowShock", look=(0.03, -0.03),
                                     clips=[("rest", 0)])],
-  cam((6.6, 4.6, 28.0), (8.2, 3.95, 31.0), (7.2, 4.3, 29.0), (8.2, 3.95, 31.0), 34, shake=HAND(40)),
-  vfx=[props(WORLD + [PHONE(8.2, 3.7, 30.7, 0.5)])], focus=(8, 4, 31), extent=10)
+  cam((-4.6, 4.2, 32.6), (5.4, 3.8, 32.0), (-4.2, 4.0, 32.2), (5.4, 3.8, 32.0), 38, shake=HAND(40)),
+  vfx=[props(WORLD + [PHONE(5.0, 3.8, 31.7, 0.5)])], focus=(5, 4, 32), extent=12)
 # ================================================================ 3. the crowd
-S(NEXT(), "crowdfar", "empty", [A(2.0, 26.0, 0, face="hollowShock", clips=[("rest", 0)])],
-  cam((2.0, 3.6, 20.0), (2.0, 3.0, 52.0), (2.0, 3.4, 24.0), (2.0, 3.0, 52.0), 34),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-6, 44, 6, 58], 180)], focus=(2, 2, 52), extent=30)
+S(NEXT(), "crowdfar", "empty", [],
+  cam((2.0, 3.6, 26.0), (2.0, 3.0, 52.0), (2.0, 3.4, 28.0), (2.0, 3.0, 52.0), 40),
+  vfx=[props(WORLD)], crowds=[CROWD(30, [-7, 42, 7, 58], 180)], focus=(2, 2, 50), extent=32)
 S(NEXT(), "backs", "empty", [],
-  cam((2.0, 2.6, 43.0), (2.0, 2.6, 52.0), (2.0, 2.4, 46.0), (2.0, 2.6, 52.0), 32, shake=HAND(40)),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-6, 44, 6, 58], 180)], focus=(2, 2, 52), extent=24)
+  cam((2.0, 3.2, 39.0), (2.0, 2.8, 52.0), (2.0, 3.0, 41.0), (2.0, 2.8, 52.0), 38, shake=HAND(40)),
+  vfx=[props(WORLD)], crowds=[CROWD(30, [-7, 42, 7, 58], 180)], focus=(2, 2, 50), extent=28)
 S(NEXT(), "shout", "empty", [A(2.0, 32.0, 0, face="scream", clips=[("rest", 0)], talk=T(16))],
-  cam((2.8, 4.2, 26.6), (2.0, 3.8, 32.0), (2.4, 4.0, 29.0), (2.0, 3.9, 32.0), 44),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-6, 44, 6, 58], 180)], focus=(2, 3, 32), extent=26)
+  cam((3.6, 4.2, 20.0), (2.0, 3.8, 32.0), (3.2, 4.0, 21.6), (2.0, 3.8, 32.0), 44),
+  vfx=[props(WORLD)], crowds=[CROWD(30, [-7, 42, 7, 58], 180)], focus=(2, 3, 32), extent=28)
 S(NEXT(), "turn", "empty", [],
   cam((2.0, 3.2, 28.0), (2.0, 2.8, 52.0), (2.0, 3.0, 31.0), (2.0, 2.8, 52.0), 30),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-8, 44, 8, 60], 0, "panic")],
+  vfx=[props(WORLD)], crowds=[CROWD(30, [-8, 42, 8, 60], 0, "panic")],
   sfx=[{"type": "hit", "at": 0, "gain": -3}, {"type": "crowd_panic", "at": 0, "dur": 2.0, "gain": -10}],
-  focus=(2, 2, 52), extent=26)
+  focus=(2, 2, 52), extent=28)
 S(NEXT(), "advance", "empty", [],
   cam((2.0, 2.2, 26.0), (2.0, 2.4, 52.0), (2.0, 2.0, 23.0), (2.0, 2.4, 52.0), 34),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 44, 9, 62], 0, "panic", walk=0.9, speed=0.3)],
-  focus=(2, 2, 48), extent=34)
+  vfx=[props(WORLD)], crowds=[CROWD(30, [-9, 44, 9, 62], 0, "panic", walk=0.9, speed=0.3)],
+  focus=(2, 2, 48), extent=36)
 S(NEXT(), "run", "empty", [A(2.0, 18.0, 180, face="hollowShock", clips=[("runLeaning", 0)],
-                              path=[(0.0, (2.0, 18.0)), (1.0, (2.0, 4.0))])],
-  cam((4.8, 2.4, 12.0), (2.0, 3.0, 18.0), (4.2, 2.6, 8.0), (2.0, 3.0, 13.0), 40, shake=HAND(50)),
-  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 40, 9, 64], 0, "panic", walk=0.9, speed=0.2)],
-  focus=(2, 3, 16), extent=26)
+                              path=[(0.0, (2.0, 18.0)), (1.0, (2.0, 10.0))])],
+  cam((6.4, 3.4, 4.0), (2.0, 3.2, 14.0), (6.8, 3.2, 5.0), (2.0, 3.2, 12.0), 44, shake=HAND(50)),
+  vfx=[props(WORLD)], crowds=[CROWD(30, [-9, 40, 9, 64], 0, "panic", walk=0.9, speed=0.2)],
+  focus=(2, 3, 16), extent=30)
 S(NEXT(), "slam", "morning", [A(-3.0, 1.2, 160, face="hollowShock", clips=[("pushDoor", 0)])],
-  cam((-2.4, 3.4, 8.6), (-4.6, 3.2, 1.2), (-2.8, 3.2, 6.2), (-4.6, 3.2, 1.2), 46, shake=HAND(24)),
+  cam((-1.2, 3.4, 9.0), (-4.6, 3.2, 1.2), (-1.6, 3.2, 7.0), (-4.6, 3.2, 1.2), 48, shake=HAND(24)),
   vfx=[props(my_house() + [box(-4.6, 2.4, 0.3, 3.4, 4.8, 0.2, DOOR)])],
   sfx=[{"type": "hit", "at": 0, "gain": -2}, {"type": "whoosh_quick", "at": 0, "gain": -8}],
   focus=(-4, 3, 2), extent=16)
@@ -266,21 +269,17 @@ S(NEXT(), "window", "dusk", [A(0.0, -3.0, 180, face="hollowShock", look=(0.0, -0
                                         box(0.0, 6.7, -5.85, 4.8, 0.25, 0.3, "#8a7a66"),
                                         box(0.0, 2.9, -5.85, 4.8, 0.25, 0.3, "#8a7a66")])],
   sfx=[{"type": "click", "at": 4, "gain": -14}], focus=(0, 4, -3), extent=18)
-S(NEXT(), "father", "dusk", [A(0.5, 8.0, 180, who="father", face="neutralTalk",
+S(NEXT(), "father", "dusk", [A(0.0, 10.0, 180, who="father", face="neutralTalk",
                                 faces=[(cue(19, 6), "bigHappy")], clips=[("rest", 0)])],
-  cam((2.8, 5.6, 1.0), (0.5, 4.2, 8.0), (7.5, 11.0, 5.0), (0.0, 4.2, 14.0), 42, ease="easeInOutSine"),
-  vfx=[props(WORLD)], crowds=[CROWD(9, [-13, 11, -3.2, 26], 180), CROWD(9, [3.2, 11, 13, 26], 180)],
+  cam((4.6, 5.6, 0.6), (0.0, 3.6, 10.0), (5.6, 7.4, 0.2), (0.0, 3.6, 16.0), 46, ease="easeInOutSine"),
+  vfx=[props(WORLD)], crowds=[CROWD(9, [-13, 12, -2.5, 30], 180), CROWD(9, [2.5, 12, 13, 30], 180)],
   sfx=[{"type": "riser_fear", "at": 0, "dur": 2.4, "gain": -12}], focus=(0, 4, 12), extent=40)
 
 
 # ---------------------------------------------------------------- camera distance
 # The avatar stands about 7 studs tall. A camera closer than ~9 studs fills the frame with the head,
 # so every shot is pushed back along its own line of sight (the angle and the move are kept).
-FACTOR = {"08_door": 2.2, "09_emptystreet": 1.0, "10_nosound": 1.0,
-          "11_grocery": 1.0, "12_phoneout": 2.2, "13_friendvoice": 2.6, "14_whatsup": 2.6, "15_wherepeople": 1.6,
-          "16_message": 2.4, "17_idk": 2.6, "18_themessage": 2.6, "19_reaction": 2.4, "20_crowdfar": 1.2,
-          "21_backs": 1.2, "22_shout": 1.6, "23_turn": 1.2, "24_advance": 1.2, "25_run": 1.6,
-          "26_slam": 2.2}
+FACTOR = {}  # every camera is authored at its final distance now
 
 def widen(sh):
     if sh["id"] not in FACTOR:
