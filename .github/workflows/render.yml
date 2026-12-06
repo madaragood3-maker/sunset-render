@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -40,7 +42,7 @@ jobs:
           mkdir -p out
           npx remotion render src/index.ts Final out/sunset.mp4 \
             --props=./projects/sunset/final.json \
-            --gl=swangle --crf=16 --concurrency=2 --timeout=180000
+            --gl=swangle --crf=16 --concurrency=4 --timeout=180000
       - uses: actions/upload-artifact@v4
         with:
           name: sunset-video

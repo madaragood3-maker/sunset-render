@@ -13,7 +13,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,9 +37,8 @@ jobs:
           npx remotion render src/index.ts Final out/sample.mp4 \
             --props=./projects/sunset/final.json \
             --frames=${{ github.event.inputs.start }}-${{ github.event.inputs.end }} \
-            --scale=0.5 --gl=swangle --crf=18 --concurrency=2 --timeout=180000
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate \
-            -show_entries format=duration -of default=noprint_wrappers=1 out/sample.mp4
+            --scale=0.5 --gl=swangle --crf=18 --concurrency=4 --timeout=180000
+          ls -l out/
       - uses: actions/upload-artifact@v4
         with:
           name: sunset-sample
