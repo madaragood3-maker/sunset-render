@@ -159,7 +159,7 @@ S(NEXT(), "outofbed", "interior", [A(-2.4, 0.4, 15, face="worried", clips=[("wal
   cam((-1.4, 3.6, 5.0), (-2.4, 3.2, 0.6), (-2.2, 3.5, 3.4), (-2.2, 3.4, 2.0), 42, shake=HAND(28)),
   vfx=[props(room(0, 0) + BED)], focus=(-3, 3, -1), extent=14)
 S(NEXT(), "strange", "interior", [A(0, 2.4, 0, face="worried", clips=[("walk", 0)])],
-  cam((1.2, 3.6, 8.0), (0, 3.4, 2.4), (0.6, 3.3, 5.6), (0, 3.4, 2.4), 54),
+  cam((0.5, 3.8, 9.0), (0, 3.4, 2.4), (0.2, 3.6, 6.4), (0, 3.4, 2.4), 50),
   vfx=[props(room(0, 4, 9, 9) + [box(0, 2.2, 8.2, 2.0, 4.4, 0.2, "#4a3a2c")])], focus=(0, 3, 2), extent=14)
 S(NEXT(), "tooquiet", "interior", [A(-1.2, 4.6, 12, face="worried", look=(0.03, 0.0), clips=[("rest", 0)])],
   cam((-3.6, 5.2, 9.4), (0.4, 3.0, 4.4), (-3.0, 4.9, 7.6), (0.4, 3.2, 4.4), 56),
@@ -176,10 +176,10 @@ S(NEXT(), "early", "interior", [A(-2.0, 5.2, 210, face="worried", faces=[(cue(6,
   vfx=[props(room(0, 5, 10, 9) + [box(-3.6, 1.0, 9.4, 3.0, 2.0, 1.2, "#8a7a66"),
                                    box(-3.6, 2.1, 9.4, 3.2, 0.2, 1.4, "#c9c4ba")])], focus=(-2, 3, 5), extent=16)
 # ================================================================ 2. the door, the empty street
-S(NEXT(), "door", "morning", [A(-4.6, 1.6, 0, face="hollowShock", clips=[("pushDoor", 0)])],
-  cam((-3.4, 3.2, 8.6), (-4.6, 3.4, 1.6), (-3.8, 3.0, 5.4), (-4.6, 3.6, 1.6), 50),
-  vfx=[props(my_house() + [box(-4.6, 2.4, 0.4, 3.4, 4.8, 0.2, DOOR,
-        move={"to": [-7.6, 2.4, 2.2], "f0": 0, "f1": 16, "ease": "easeOutQuad"})])],
+S(NEXT(), "door", "morning", [A(-4.6, 2.2, 180, face="hollowShock", clips=[("pushDoor", 0)])],
+  cam((-3.6, 3.6, 9.6), (-4.6, 3.2, 1.6), (-4.0, 3.4, 6.4), (-4.6, 3.2, 1.6), 48),
+  vfx=[props(my_house() + [box(-7.6, 2.4, 1.8, 3.4, 4.8, 0.2, DOOR, rotY=38),
+                            box(-4.6, 2.4, 0.12, 3.4, 4.8, 0.1, "#fff4d8", glow=1.0)])],
   sfx=[{"type": "whoosh_air", "at": 2, "gain": -6}], focus=(-4, 3, 2), extent=16)
 S(NEXT(), "emptystreet", "empty", [],
   cam((0, 9.0, 2.0), (0, 4.0, 40.0), (0, 7.2, 10.0), (0, 4.0, 44.0), 52),
@@ -189,7 +189,7 @@ S(NEXT(), "nosound", "empty", [],
   vfx=[props(WORLD)], focus=(0, 2, 26), extent=40)
 S(NEXT(), "grocery", "empty", [A(2.0, 22.0, 90, face="worried", clips=[("walk", 0)],
                                    path=[(0.0, (2.0, 22.0)), (1.0, (8.6, 30.6))])],
-  cam((11.0, 3.6, 34.0), (5.0, 3.4, 26.0), (10.0, 3.4, 31.0), (6.0, 3.4, 28.0), 46),
+  cam((6.0, 3.8, 40.0), (5.5, 3.4, 26.0), (6.6, 3.6, 36.0), (5.8, 3.4, 28.0), 44),
   vfx=[props(WORLD)], focus=(7, 3, 30), extent=34)
 S(NEXT(), "phoneout", "empty", [A(8.2, 31.0, 200, face="worried", look=(0.0, 0.03), clips=[("rest", 0)])],
   cam((6.4, 4.4, 27.0), (8.2, 3.8, 31.0), (7.0, 4.2, 28.4), (8.2, 3.9, 31.0), 42, shake=HAND(34)),
@@ -236,12 +236,12 @@ S(NEXT(), "turn", "empty", [],
   focus=(2, 2, 52), extent=26)
 S(NEXT(), "advance", "empty", [],
   cam((2.0, 2.0, 38.0), (2.0, 2.4, 52.0), (2.0, 1.8, 32.0), (2.0, 2.4, 52.0), 36),
-  vfx=[props(WORLD)], crowds=[CROWD(34, [-8, 26, 8, 56], 0, "panic", walk=0.95, speed=1.2)],
+  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 38, 9, 60], 0, "panic", walk=0.9, speed=0.5)],
   focus=(2, 2, 48), extent=34)
 S(NEXT(), "run", "empty", [A(2.0, 18.0, 180, face="hollowShock", clips=[("runLeaning", 0)],
                               path=[(0.0, (2.0, 18.0)), (1.0, (2.0, 4.0))])],
   cam((4.8, 2.4, 12.0), (2.0, 3.0, 18.0), (4.2, 2.6, 8.0), (2.0, 3.0, 13.0), 40, shake=HAND(50)),
-  vfx=[props(WORLD)], crowds=[CROWD(34, [-8, 18, 8, 58], 0, "panic", walk=1.0, speed=1.45)],
+  vfx=[props(WORLD)], crowds=[CROWD(26, [-9, 30, 9, 60], 0, "panic", walk=0.9, speed=0.55)],
   focus=(2, 3, 16), extent=26)
 S(NEXT(), "slam", "morning", [A(-3.0, 1.2, 160, face="hollowShock", clips=[("pushDoor", 0)])],
   cam((-2.4, 3.4, 8.6), (-4.6, 3.2, 1.2), (-2.8, 3.2, 6.2), (-4.6, 3.2, 1.2), 46, shake=HAND(24)),
@@ -257,15 +257,15 @@ S(NEXT(), "window", "dusk", [A(3.6, 1.8, 170, face="hollowShock", look=(0.0, -0.
 S(NEXT(), "father", "dusk", [A(0.5, 9.0, 180, who="father", face="neutralTalk",
                                 faces=[(cue(19, 6), "bigHappy")], clips=[("rest", 0)])],
   cam((2.2, 3.8, 2.2), (0.5, 3.5, 9.0), (7.5, 10.5, 5.0), (0.0, 4.0, 14.0), 44, ease="easeInOutSine"),
-  vfx=[props(WORLD)], crowds=[CROWD(16, [-12, 7, 12, 24], 180)],
+  vfx=[props(WORLD)], crowds=[CROWD(16, [-12, 12, 12, 26], 180)],
   sfx=[{"type": "riser_fear", "at": 0, "dur": 2.4, "gain": -12}], focus=(0, 4, 12), extent=40)
 
 
 # ---------------------------------------------------------------- camera distance
 # The avatar stands about 7 studs tall. A camera closer than ~9 studs fills the frame with the head,
 # so every shot is pushed back along its own line of sight (the angle and the move are kept).
-FACTOR = {"01_wake": 1.5, "02_outofbed": 2.2, "03_strange": 2.0, "04_tooquiet": 1.6, "05_callparents": 2.4,
-          "06_noanswer": 2.0, "07_early": 2.2, "08_door": 2.2, "09_emptystreet": 1.0, "10_nosound": 1.0,
+FACTOR = {"01_wake": 1.5, "02_outofbed": 2.9, "03_strange": 2.4, "04_tooquiet": 1.6, "05_callparents": 2.4,
+          "06_noanswer": 1.2, "07_early": 2.2, "08_door": 2.2, "09_emptystreet": 1.0, "10_nosound": 1.0,
           "11_grocery": 1.0, "12_phoneout": 2.2, "13_friendvoice": 2.6, "14_whatsup": 2.6, "15_wherepeople": 1.6,
           "16_message": 2.4, "17_idk": 2.6, "18_themessage": 2.6, "19_reaction": 2.4, "20_crowdfar": 1.2,
           "21_backs": 1.2, "22_shout": 1.6, "23_turn": 1.2, "24_advance": 1.2, "25_run": 1.6,
