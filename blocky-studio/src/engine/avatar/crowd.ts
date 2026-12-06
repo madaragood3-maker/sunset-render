@@ -54,7 +54,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     g.add(im);
     return im;
   };
-  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
+  const leg = () => new THREE.BoxGeometry(0.76, 2, 0.92).translate(0, -1, 0); // pivot at the hip; two legs, not one slab
   const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
   const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
   const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
@@ -66,7 +66,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     const walking = r() < (spec.walk ?? 0), back = !!spec.bothWays && r() < 0.5;
     return {
       x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
-      cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
+      cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, sc: 0.86 + r() * 0.24, i,
       skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0,
     };
   });
@@ -102,6 +102,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     for (const im of [poles, flags, tips]) { im.castShadow = true; im.frustumCulled = false; g.add(im); }
   }
 
+  const S = new THREE.Vector3(1, 1, 1);
   const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4(), tilt = new THREE.Matrix4();
   const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
     local.makeTranslation(x, y, z);
@@ -127,9 +128,9 @@ export const buildCrowd = (spec: CrowdSpec) => {
         up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
         bob = 0.15 * Math.abs(Math.sin(t));
       } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
-      base.makeRotationY(yaw).setPosition(x, bob, z);
+      base.makeRotationY(yaw).scale(S.set(w.sc, w.sc, w.sc)).setPosition(x, bob, z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
-      put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
+      put(legL, w.i, 0.4, 2, 0, -swing); put(legR, w.i, -0.4, 2, 0, swing);
       put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;

@@ -272,8 +272,8 @@ S(NEXT(), "window", "dusk", [A(0.8, -3.0, 200, face="hollowShock", look=(0.0, -0
   sfx=[{"type": "click", "at": 4, "gain": -14}], focus=(0, 4, -3), extent=20)
 S(NEXT(), "father", "dusk", [A(0.0, 12.0, 180, who="father", face="neutralTalk",
                                 faces=[(cue(19, 6), "bigHappy")], clips=[("rest", 0)])],
-  cam((2.6, 5.0, 0.8), (0.0, 3.6, 12.0), (4.2, 7.6, 0.6), (0.0, 3.8, 20.0), 44, ease="easeInOutSine"),
-  vfx=[props(WORLD)], crowds=[CROWD(10, [-14, 22, -3.5, 42], 180), CROWD(10, [3.5, 22, 14, 42], 180)],
+  cam((3.0, 5.2, 3.2), (0.0, 4.0, 12.0), (4.8, 7.4, 2.6), (0.0, 3.9, 18.0), 42, ease="easeInOutSine"),
+  vfx=[props(WORLD)], crowds=[CROWD(14, [-16, 17, -3.6, 34], 180), CROWD(14, [3.6, 17, 16, 34], 180), CROWD(8, [-3, 26, 3, 36], 180)],
   sfx=[{"type": "riser_fear", "at": 0, "dur": 2.4, "gain": -12}], focus=(0, 4, 16), extent=44)
 
 
