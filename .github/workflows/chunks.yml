@@ -7,7 +7,7 @@ permissions:
 
 env:
   TOTAL: 2370
-  CHUNK: 297
+  CHUNK: 148
   PROJECT: projects/sunset
 
 jobs:
@@ -15,9 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5, 6, 7]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,7 +50,7 @@ jobs:
           mkdir -p out
           npx remotion render src/index.ts Final out/part-${{ matrix.chunk }}.mp4 \
             --props=./$PROJECT/final.json --frames=$START-$END \
-            --gl=swangle --crf=16 --concurrency=2 --timeout=180000
+            --gl=swangle --crf=16 --concurrency=2 --timeout=600000
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.chunk }}
@@ -71,7 +71,7 @@ jobs:
         run: |
           ls -l parts
           : > list.txt
-          for i in 0 1 2 3 4 5 6 7; do echo "file 'parts/part-$i.mp4'" >> list.txt; done
+          for i in $(seq 0 15); do echo "file 'parts/part-$i.mp4'" >> list.txt; done
           cat list.txt
           mkdir -p out
           ffmpeg -y -f concat -safe 0 -i list.txt -c copy out/final.mp4
