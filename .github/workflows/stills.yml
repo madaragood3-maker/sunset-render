@@ -29,7 +29,7 @@ jobs:
         working-directory: blocky-studio
         run: |
           mkdir -p out/stills
-          for f in 20 70 120 200 255 300 360 670; do
+          for f in 20 200 360 670 1000 1444 1600 2200; do
             npx remotion still src/index.ts Final out/stills/f$f.png --frame=$f \
               --props=./projects/sunset/final.json --gl=swangle --timeout=180000
           done

@@ -51,10 +51,12 @@ LIGHT = {
    "fog": {"color": "#e6eef4", "density": 0.0011},
    "lights": {"hemi": {"sky": "#eef4ff", "ground": "#c0ab8c", "intensity": 1.25},
               "key": {"color": "#fff8ea", "intensity": 3.2, "from": [0.35, 0.85, 0.35], "shadow": True}}},
- "interior": {"sky": sky("#20242c", "#3a4048", "#4a505a", "#5a626c", "#1c2026", 0.9, 9, 0.6),
-   "fog": {"color": "#2a2f36", "density": 0.004},
-   "lights": {"hemi": {"sky": "#8fa0b4", "ground": "#4a4238", "intensity": 0.8},
-              "key": {"color": "#ffd9a8", "intensity": 1.2, "from": [-0.4, 0.8, 0.45], "shadow": True}}},
+ "interior": {"sky": sky("#5a6470", "#8b96a4", "#9aa4b2", "#b6c0cc", "#4a525c", 0.9, 9, 0.6),
+   "fog": {"color": "#6a7078", "density": 0.0018},
+   "lights": {"hemi": {"sky": "#e4ecf8", "ground": "#8a7a62", "intensity": 2.0},
+              "key": {"color": "#fff0d4", "intensity": 3.6, "from": [-0.55, 0.8, 0.5], "shadow": True}},
+   "post": {"exposure": 1.2, "bloom": {"strength": 0.16, "radius": 0.6, "threshold": 0.92},
+            "grade": {"saturation": 1.06, "contrast": 1.06, "lift": [0.01, 0.01, 0.015], "gain": [1, 1, 1], "gamma": 1, "vignette": 0.28}}},
  "dusk": {"sky": sky("#3b3f6b", "#f09a5a", "#f7b27a", "#f2a070", "#5a4a6a", 0.5, 6, 0.5),
    "fog": {"color": "#c98b62", "density": 0.0021},
    "lights": {"hemi": {"sky": "#9a86a8", "ground": "#7a5a46", "intensity": 1.0},
@@ -108,7 +110,10 @@ def room(cx, cz, w=26, d=24, h=13):
     return [box(cx, h / 2, cz - d / 2, w, h, 0.4, "#b8ae9c"), box(cx - w / 2, h / 2, cz, 0.4, h, d, "#a89e8c"),
             box(cx + w / 2, h / 2, cz, 0.4, h, d, "#a89e8c"), box(cx, 0.06, cz, w, 0.12, d, "#6b5a44"),
             box(cx, h, cz, w, 0.4, d, "#b3a894"),
-            box(cx, h - 0.5, cz - d / 2 + 0.25, w, 0.5, 0.2, "#8f8578")]
+            box(cx, h - 0.5, cz - d / 2 + 0.25, w, 0.5, 0.2, "#8f8578"),
+            box(cx + w * 0.26, 6.2, cz - d / 2 + 0.28, 4.4, 3.2, 0.2, "#cfe0f0", glow=0.5),
+            box(cx + w * 0.26, 8.1, cz - d / 2 + 0.24, 4.9, 0.25, 0.3, "#8a7a66"),
+            box(cx - w * 0.30, 2.4, cz - d / 2 + 1.4, 0.7, 1.4, 0.7, "#ffd9a0", glow=0.9)]
 
 BED = [box(-7.5, 0.7, -1.0, 7.0, 1.4, 11.0, "#5d6d86"), box(-7.5, 1.5, -1.0, 7.0, 0.3, 11.0, "#7a8aa6"),
        box(-7.5, 1.8, -5.0, 6.2, 0.5, 1.8, "#e8e4dc"), box(-11.2, 1.5, -1.0, 0.4, 3.0, 11.0, "#5a4030")]
